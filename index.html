@@ -1,0 +1,451 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cầu Nối Việt Bắc - Từ Điển & Dịch Thuật Tày ⇄ Việt ⇄ Anh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display:
+  ['"Cormorant Garamond"', 'serif'],
+                        serif: ['"Noto Serif"', 'serif'],
+                    },
+                    colors: {
+                        giaydo: '#F7F1E3',   // Nền giấy dó sắc phong
+                        giaydam: '#EFE5D1',  // Giấy dó sẫm
+                        doson: '#7A1C1C',    // Đỏ son cung đình
+                        vangkim: '#B8860B',  // Vàng kim đồng cổ
+                        cham: '#1E3A5F',     // Xanh chàm Việt Bắc
+                        muc: '#2C221E',      // Màu mực tàu cổ
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền giấy dó cổ điển với vân giấy nhẹ */
+        body {
+            background-color: #F7F1E3;
+            background-image: radial-gradient(#d8ccb8 0.75px, transparent 0.75px), radial-gradient(#d8ccb8 0.75px, #F7F1E3 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            color: #2C221E;
+        }
+
+        /* Viền khung kép kiểu Hoành Phi / Liễn Đối */
+        .royal-frame {
+            border: 2px solid #7A1C1C;
+            box-shadow: inset 0 0 0 4px #F7F1E3, inset 0 0 0 5px #B8860B, 0 8px 24px -6px rgba(122, 28, 28, 0.12);
+        }
+     /* Dải hoa văn thổ cẩm Tày tối giản */
+        .brocade-line {
+            height: 5px;
+            background: repeating-linear-gradient(90deg, #7A1C1C 0 12px, #B8860B 12px 18px, #1E3A5F 18px 30px, #F7F1E3 30px 34px);
+        }
+
+        /* Dấu ấn triện đỏ vuông */
+        .seal-stamp {
+            border: 2px solid #8B1A1A;
+            color: #8B1A1A;
+            box-shadow: inset 0 0 0 1px #8B1A1A;
+            transform: rotate(-3deg);
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="font-serif min-h-screen flex flex-col antialiased selection:bg-doson selection:text-giaydo">
+
+    <!-- Thông báo nổi (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none"></div>
+<!-- HEADER TRANG TRỌNG CỔ ĐIỂN -->
+    <header class="bg-doson text-giaydo relative overflow-hidden shadow-lg">
+        <!-- Hoa văn Trống Đồng Đông Sơn chìm phía sau -->
+        <svg class="absolute -right-16 -top-16 w-64 h-64 text-vangkim/15 pointer-events-none animate-[spin_60s_linear_infinite]" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+            <circle cx="50" cy="50" r="46" stroke-width="1" stroke-dasharray="3 2"/>
+            <circle cx="50" cy="50" r="36" stroke-width="1.5"/>
+            <circle cx="50" cy="50" r="24" stroke-width="1" stroke-dasharray="2 2"/>
+            <polygon points="50,32 54,46 68,50 54,54 50,68 46,54 32,50 46,46" fill="currentColor" opacity="0.5"/>
+        </svg>
+
+        <div class="max-w-5xl mx-auto px-4 py-5 flex items-center justify-between gap-4 relative z-10">
+            <div class="flex items-center gap-4">
+                <!-- Ấn triện đỏ cổ điển -->
+                <div class="seal-stamp bg-giaydo px-2 py-1.5 rounded-sm text-center leading-none shrink-0 shadow-sm">
+                    <span class="font-display font-bold text-xs tracking-widest block">VIỆT</span>
+                    <span class="font-display font-bold text-xs tracking-widest block mt-0.5">BẮC</span>
+                </div>
+                <div>
+                  <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-giaydo flex items-center gap-2.5">
+                        Cầu Nối Việt Bắc
+                        <span class="text-xs font-serif font-normal px-2 py-0.5 border border-vangkim text-amber-200 rounded">Tày ⇄ Việt ⇄ Anh</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-amber-100/85 italic mt-0.5">Gìn giữ tinh hoa ngôn ngữ & bản sắc văn hóa dân tộc</p>
+                </div>
+            </div>
+        </div>
+        <div class="brocade-line w-full"></div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-7 space-y-8">
+
+        <!-- KHUNG DỊCH THUẬT CHÍNH (PHONG CÁCH HOÀNH PHI) -->
+        <section class="royal-frame bg-giaydo rounded-lg overflow-hidden">
+            <!-- Thanh điều hướng ngôn ngữ -->
+            <div class="bg-giaydam/90 border-b border-vangkim/40 px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+                <select id="src-lang"
+                  onchange="syncLangs('src')" class="bg-giaydo border border-vangkim/60 text-cham font-bold text-sm sm:text-base rounded px-3 py-1.5 focus:outline-none focus:border-doson cursor-pointer">
+                    <option value="tay" selected>Tiếng Tày</option>
+                    <option value="vi">Tiếng Việt</option>
+                    <option value="en">Tiếng Anh (English)</option>
+                </select>
+
+                <button onclick="swapLangs()" title="Đảo chiều ngôn ngữ" class="w-9 h-9 rounded-full border border-doson/40 bg-giaydo text-doson hover:bg-doson hover:text-giaydo flex items-center justify-center transition duration-300 active:scale-90">
+                    <i class="fa-solid fa-right-left text-xs"></i>
+                </button>
+
+                <select id="tgt-lang" onchange="syncLangs('tgt')" class="bg-giaydo border border-vangkim/60 text-doson font-bold text-sm sm:text-base rounded px-3 py-1.5 focus:outline-none focus:border-doson cursor-pointer">
+                    <option
+                      value="vi" selected>Tiếng Việt</option>
+                    <option value="en">Tiếng Anh (English)</option>
+                    <option value="tay">Tiếng Tày</option>
+                </select>
+            </div>
+
+            <!-- Vùng nhập và hiển thị bản dịch -->
+            <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-vangkim/40">
+                <!-- Ô Nhập liệu -->
+                <div class="p-5 flex flex-col justify-between min-h-[200px] bg-white/40">
+                    <div>
+                        <div class="flex justify-between items-center mb-2 text-xs text-cham/80 font-semibold uppercase tracking-wider">
+                            <span id="src-label">Văn bản Tiếng Tày</span>
+                            <button id="clear-btn" onclick="clearAll()" class="hidden text-doson hover:underline"><i class="fa-solid fa-xmark"></i> Xóa</button>
+                        </div>
+                        <textarea id="src-text" rows="4" oninput="onTextInput()" placeholder="Nhập câu hoặc từ cần dịch (VD: Pỉ pây tàng slửa, Kin khẩu, Slương noọng...)" class="w-full bg-transparent resize-none border-0 focus:outline-none text-lg text-muc placeholder:text-muc/35 leading-relaxed"></textarea>
+                    </div>
+
+                    <div
+                      class="pt-3 mt-2 border-t border-vangkim/25 flex items-center justify-between">
+                        <button onclick="speak('src')" title="Nghe phát âm" class="w-9 h-9 rounded border border-cham/30 text-cham hover:bg-cham hover:text-giaydo flex items-center justify-center transition">
+                            <i class="fa-solid fa-volume-high text-sm"></i>
+                        </button>
+                        <button id="translate-btn" onclick="translateText()" class="bg-doson hover:bg-[#5e1414] text-giaydo font-semibold px-5 py-2 rounded border border-vangkim shadow-sm flex items-center gap-2 transition active:scale-95">
+                            <i class="fa-solid fa-feather-pointed text-amber-300"></i>
+                            <span>Chuyển Ngữ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ô Kết quả -->
+                <div class="p-5
+                  flex flex-col justify-between min-h-[200px] bg-giaydam/35 relative">
+                    <div id="loader" class="hidden absolute inset-0 bg-giaydo/85 backdrop-blur-[1px] z-10 flex flex-col items-center justify-center gap-2">
+                        <i class="fa-solid fa-dharmachakra text-2xl text-doson animate-spin"></i>
+                        <span class="text-sm font-semibold text-doson">Đang tra cứu điển tích & ngữ nghĩa...</span>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2 text-xs text-doson font-semibold uppercase tracking-wider">
+                            <span id="tgt-label">Bản dịch Tiếng Việt</span>
+                            <span class="text-[11px] font-normal italic text-vangkim">Chuẩn Việt Bắc</span>
+                        </div>
+                        <div id="res-placeholder" class="py-8 text-center text-muc/45 italic text-sm">
+                            Bản dịch và giải thích văn hóa sẽ hiển thị tại đây...
+                        </div>
+                        <div id="res-box" class="hidden space-y-2.5">
+                            <p id="res-main" class="text-lg sm:text-xl font-bold text-cham leading-relaxed select-all"></p>
+                            <p id="res-pron" class="hidden text-xs bg-giaydam px-2.5 py-1 rounded border border-vangkim/30 text-muc/80 inline-block">
+                                <i class="fa-solid fa-ear-listen text-doson mr-1"></i> Cách đọc: <span id="pron-val" class="italic font-semibold"></span>
+                                </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 mt-2 border-t border-vangkim/25 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <button onclick="speak('tgt')" title="Nghe đọc" class="w-9 h-9 rounded border border-doson/30 text-doson hover:bg-doson hover:text-giaydo flex items-center justify-center transition">
+                                <i class="fa-solid fa-volume-high text-sm"></i>
+                            </button>
+                            <button onclick="copyResult()" title="Sao chép" class="w-9 h-9 rounded border border-doson/30 text-doson hover:bg-doson hover:text-giaydo flex items-center justify-center transition">
+                                <i class="fa-regular fa-copy text-sm"></i>
+                            </button>
+                        </div>
+                        <span
+                          class="text-[11px] italic text-muc/50">Trí tuệ nhân tạo Gemini</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chú giải văn hóa & Ngữ nghĩa (Tự hiện khi có kết quả) -->
+            <div id="culture-note-box" class="hidden border-t border-vangkim/40 bg-giaydam/50 px-5 py-4">
+                <h3 class="font-display font-bold text-base text-doson flex items-center gap-2 mb-1.5">
+                    <i class="fa-solid fa-scroll text-vangkim"></i> Chú Giải Văn Hóa & Từ Vựng
+                </h3>
+                <p id="culture-note-text" class="text-sm text-muc/90 leading-relaxed"></p>
+            </div>
+        </section>
+
+        <!-- SỔ TAY CÂU GIAO TIẾP KINH ĐIỂN -->
+        <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-vangkim/40 pb-2.5">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-doson flex items-center gap-2">
+                        <span class="text-vangkim">❖</span> Tuyển Tập Câu Giao Tiếp Tiếng Tày
+                    </h2>
+                    <p class="text-xs text-muc/70">Chạm vào câu mẫu để chuyển ngữ hoặc nghe phát âm trực tiếp</p>
+                </div>
+                <!-- Bộ lọc chủ đề -->
+                <div
+                  id="cat-filters" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div id="phrase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </section>
+    </main>
+
+    <!-- FOOTER CỔ ĐIỂN -->
+    <footer class="bg-cham text-giaydo/85 text-xs py-5 mt-10 border-t-4 border-vangkim">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+            <p class="font-display text-sm tracking-wide text-amber-200">“Tiếng Tày còn, bản sắc Việt Bắc còn”</p>
+            <p class="opacity-75">Cầu Nối Việt Bắc • Bảo tồn & Phát huy Di sản Ngôn ngữ</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dữ liệu từ vựng & câu mẫu kinh điển tích hợp sẵn
+        const PHRASES = [
+            { cat: 'Chào hỏi', tay: 'Slương noọng / Slương pỉ', vi: 'Chào em / Chào anh (chị)', en: 'Hello (younger / older sibling)', note: 'Lời chào thể hiện sự trân trọng, thân tình như ruột thịt.' },
+            { cat: 'Chào hỏi', tay: 'Pỉ pây tàng slửa?', vi: 'Anh/chị đi đâu đấy?', en: 'Where are you going?', note: 'Câu chào hỏi xã giao truyền thống khi gặp nhau trên đường bản.' },
+          { cat: 'Chào hỏi', tay: 'Cảm ơn pỉ lai lai!', vi: 'Cảm ơn anh/chị rất nhiều!', en: 'Thank you very much!', note: '"Lai lai" mang sắc thái nhấn mạnh sự biết ơn sâu sắc.' },
+            { cat: 'Gia đình', tay: 'Pò / Mè / Cốc / Dả', vi: 'Bố / Mẹ / Ông / Bà', en: 'Father / Mother / Grandfather / Grandmother', note: 'Cách xưng hô thiêng liêng trong gia đình người Tày.' },
+            { cat: 'Gia đình', tay: 'Slương cần rườn lai', vi: 'Thương người trong nhà nhiều lắm', en: 'Love family members very much', note: '"Rườn" chỉ ngôi nhà sàn truyền thống gắn bó bao đời.' },
+            { cat: 'Văn hóa Then', tay: 'Hát Then - Đàn Tính', vi: 'Hát Then và Đàn Tính tẩu', en: 'Then singing & Tinh lute', note: 'Di sản văn hóa phi vật thể đại diện của nhân loại (UNESCO).' },
+            { cat: 'Văn hóa Then', tay: 'Pây hội Lồng tồng', vi: 'Đi trẩy hội Xuống đồng', en: 'Going to the Long Tong festival', note: 'Lễ hội cầu mùa lớn nhất dịp đầu xuân năm mới.' },
+            { cat: 'Văn hóa Then', tay: 'Slửa chàm Việt Bắc', vi: 'Áo chàm truyền thống Việt Bắc', en: 'Traditional Viet Bac indigo shirt', note: 'Trang phục nhuộm từ cây chàm tự nhiên, bền bỉ với núi rừng.' },
+          { cat: 'Ẩm thực', tay: 'Kin khẩu / Kin nặm', vi: 'Ăn cơm / Uống nước', en: 'Eat rice / Drink water', note: '"Kin" dùng chung cho cả hoạt động ăn và uống.' },
+            { cat: 'Ẩm thực', tay: 'Khẩu lam / Khẩu sli', vi: 'Cơm lam / Bánh khảo', en: 'Bamboo rice / Sweet rice cake', note: 'Những thức quà ẩm thực đặc trưng ngày lễ, Tết vùng cao.' },
+            { cat: 'Ẩm thực', tay: 'Mời pỉ kin lẩu sliếp', vi: 'Mời anh/chị uống rượu men lá', en: 'Please have some herbal leaf wine', note: 'Nghi thức mời rượu nồng hậu thể hiện lòng hiếu khách.' }
+        ];
+
+        const LANG_MAP = { tay: 'Tiếng Tày', vi: 'Tiếng Việt', en: 'Tiếng Anh' };
+        let activeCat = 'Tất cả';
+
+        // Khởi tạo giao diện
+        window.onload = () => {
+            renderCategories();
+            renderPhrases();
+        };
+
+        function syncLangs(changed) {
+            const src = document.getElementById('src-lang');
+            const tgt = document.getElementById('tgt-lang');
+            if (src.value === tgt.value) {
+                if (changed === 'src') tgt.value = src.value === 'vi' ? 'tay' : 'vi';
+                else src.value = tgt.value === 'tay' ? 'vi' : 'tay';
+            }
+            document.getElementById('src-label').textContent = `Văn bản ${LANG_MAP[src.value]}`;
+            document.getElementById('tgt-label').textContent = `Bản dịch ${LANG_MAP[tgt.value]}`;
+        }
+      function swapLangs() {
+            const src = document.getElementById('src-lang');
+            const tgt = document.getElementById('tgt-lang');
+            [src.value, tgt.value] = [tgt.value, src.value];
+            syncLangs('src');
+
+            const resText = document.getElementById('res-main').textContent.trim();
+            if (resText && !document.getElementById('res-box').classList.contains('hidden')) {
+                document.getElementById('src-text').value = resText;
+                onTextInput();
+                translateText();
+            }
+        }
+
+        function onTextInput() {
+            const val = document.getElementById('src-text').value;
+            document.getElementById('clear-btn').classList.toggle('hidden', val.length === 0);
+        }
+
+        function clearAll() {
+            document.getElementById('src-text').value = '';
+            onTextInput();
+            document.getElementById('res-placeholder').classList.remove('hidden');
+          document.getElementById('res-box').classList.add('hidden');
+            document.getElementById('culture-note-box').classList.add('hidden');
+        }
+
+        document.getElementById('src-text').addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); translateText(); }
+        });
+
+        // Gọi Gemini API dịch thuật với Exponential Backoff
+        async function translateText() {
+            const text = document.getElementById('src-text').value.trim();
+            if (!text) return showToast('Vui lòng nhập nội dung cần chuyển ngữ!');
+
+            const srcLang = document.getElementById('src-lang').value;
+            const tgtLang = document.getElementById('tgt-lang').value;
+            const loader = document.getElementById('loader');
+            loader.classList.remove('hidden');
+          const prompt = `Bạn là học giả tinh thông ngôn ngữ và văn hóa dân tộc Tày (Việt Bắc). Hãy dịch câu sau từ ${LANG_MAP[srcLang]} sang ${LANG_MAP[tgtLang]}: "${text}".
+Yêu cầu trả về JSON gồm:
+- "translation": Bản dịch chuẩn xác, trang nhã.
+- "pronunciation": Hướng dẫn cách phát âm tiếng Tày dễ hiểu (nếu câu nguồn hoặc đích là tiếng Tày).
+- "culturalNote": Giải thích ngắn gọn (2-3 câu bằng tiếng Việt) về từ vựng đặc trưng hoặc sắc thái văn hóa của câu này.`;
+
+            const apiKey = "";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            translation: { type: "STRING" },
+                            pronunciation: { type: "STRING" },
+                            culturalNote: { type: "STRING" }
+                        },
+                        required: ["translation", "pronunciation", "culturalNote"]
+                      }
+                }
+            };
+
+            try {
+                let data = null, delay = 1000;
+                for (let i = 0; i < 4; i++) {
+                    try {
+                        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                        if (!res.ok) throw new Error();
+                        data = await res.json();
+                        break;
+                    } catch {
+                        if (i === 3) throw new Error();
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                    }
+                }
+
+                const result = JSON.parse(data.candidates[0].content.parts[0].text);
+                renderResult(result.translation, result.pronunciation, result.culturalNote);
+            } catch {
+                // Dự phòng tra cứu từ điển nội bộ nếu mất kết nối
+                const match = PHRASES.find(p => p[srcLang].toLowerCase() === text.toLowerCase());
+                if (match) {
+                    renderResult(match[tgtLang], 'Tra cứu từ Tuyển tập cổ điển', match.note);
+                    showToast('Đã tra cứu từ tuyển tập tích hợp sẵn.');
+                } else {
+                  showToast('Không thể kết nối máy chủ dịch thuật. Vui lòng thử lại!');
+                }
+            } finally {
+                loader.classList.add('hidden');
+            }
+        }
+
+        function renderResult(trans, pron, note) {
+            document.getElementById('res-placeholder').classList.add('hidden');
+            document.getElementById('res-box').classList.remove('hidden');
+            document.getElementById('res-main').textContent = trans;
+
+            const pronBox = document.getElementById('res-pron');
+            if (pron) {
+                document.getElementById('pron-val').textContent = pron;
+                pronBox.classList.remove('hidden');
+            } else {
+                pronBox.classList.add('hidden');
+            }
+
+            if (note) {
+                document.getElementById('culture-note-text').textContent = note;
+                document.getElementById('culture-note-box').classList.remove('hidden');
+            }
+        }
+
+        // Hiển thị Tuyển tập câu giao tiếp
+        function renderCategories() {
+            const cats = ['Tất cả', ...new Set(PHRASES.map(p => p.cat))];
+            document.getElementById('cat-filters').innerHTML = cats.map(c => `
+                <button onclick="activeCat='${c}';renderCategories();renderPhrases()" 
+                    class="px-3 py-1 rounded text-xs font-semibold border transition ${activeCat === c ? 'bg-doson text-giaydo border-doson' : 'bg-white/60 text-muc border-vangkim/40 hover:border-doson'}">
+                    ${c}
+                </button>
+            `).join('');
+        }
+
+        function renderPhrases() {
+            const list = activeCat === 'Tất cả' ? PHRASES : PHRASES.filter(p => p.cat === activeCat);
+            document.getElementById('phrase-grid').innerHTML = list.map(p => `
+                <div class="bg-white/70 border border-vangkim/45 hover:border-doson rounded-md p-4 flex flex-col justify-between transition shadow-2xs group">
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[11px] font-bold text-doson uppercase tracking-wider">${p.cat}</span>
+                            <div class="flex gap-1.5">
+                                <button onclick="speakDirect('${p.vi.replace(/'/g, "\\'")}', 'vi-VN')" title="Nghe tiếng Việt" class="text-cham hover:text-doson px-1.5"><i class="fa-solid fa-volume-low text-xs"></i></button>
+                                <button onclick="pickPhrase('${p.tay.replace(/'/g, "\\'")}')" class="text-xs font-semibold text-cham hover:text-doson underline">Dịch câu này</button>
+                            </div>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-cham group-hover:text-doson transition">${p.tay}</h4>
+                        <p class="text-sm font-semibold text-muc mt-0.5">${p.vi}</p>
+                        <p class="text-xs italic text-muc/70">${p.en}</p>
+                    </div>
+                    <p class="mt-3 pt-2 border-t border-vangkim/20 text-[11px] text-muc/75 italic">“${p.note}”</p>
+                </div>
+            `).join('');
+        }
+      function pickPhrase(tayText) {
+            document.getElementById('src-lang').value = 'tay';
+            if (document.getElementById('tgt-lang').value === 'tay') document.getElementById('tgt-lang').value = 'vi';
+            syncLangs('src');
+            document.getElementById('src-text').value = tayText;
+            onTextInput();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            translateText();
+        }
+
+        // Phát âm & Sao chép
+        function speak(side) {
+            const lang = document.getElementById(`${side}-lang`).value;
+            const text = side === 'src' ? document.getElementById('src-text').value.trim() : document.getElementById('res-main').textContent.trim();
+            if (!text) return showToast('Chưa có văn bản để đọc!');
+            if (lang === 'tay') showToast('Đang mô phỏng ngữ âm Tày qua giọng Việt');
+            speakDirect(text, lang === 'en' ? 'en-US' : 'vi-VN');
+        }
+
+        function speakDirect(text, langCode) {
+            if (!('speechSynthesis' in window)) return showToast('Trình duyệt không hỗ trợ đọc âm thanh.');
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = langCode;
+            u.rate = 0.92;
+            window.speechSynthesis.speak(u);
+        }
+      function copyResult() {
+            const text = document.getElementById('res-main').textContent.trim();
+            if (!text) return showToast('Chưa có bản dịch để sao chép!');
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast('Đã sao chép bản dịch!');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerHTML = `<div class="bg-doson text-giaydo border border-vangkim px-4 py-2.5 rounded shadow-lg text-sm flex items-center gap-2"><i class="fa-solid fa-bell text-amber-300"></i><span>${msg}</span></div>`;
+            t.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2800);
+        }
+    </script>
+</body>
+</html>
+```
